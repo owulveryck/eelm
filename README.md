@@ -13,6 +13,7 @@ JavaScript nécessaire pour lire les formules. Le fichier s'ouvre aussi bien dep
 | Niveau | Matière | Chapitre | |
 |---|---|---|---|
 | S6FR | Physique | Champ électrique | [lire](https://owulveryck.github.io/eelm/S6FR/physique/champ/) |
+| S6FR | Physique | Champs magnétique, gravitationnel et électrique (avec deux tests B corrigés) | [lire](https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/) |
 
 ```
 S6FR/physique/champ/
@@ -23,6 +24,8 @@ S6FR/physique/champ/
 ├── site-template.html           gabarit (CSS et navigation)
 └── vendor/                      KaTeX (JS + CSS avec polices intégrées)
 ```
+
+Le chapitre `S6FR/physique/trois-champs/` a la même structure (source : `trois-champs.md`).
 
 ## Reconstruire
 
@@ -44,6 +47,10 @@ dans n'importe quel éditeur de texte, et restent lisibles en mode sombre.
 - Le **cours** (parties B, C et l'annexe Bac) est la transcription d'un polycopié de
   l'**École européenne Jacques Delors**, dont les droits appartiennent à ses auteurs. Il est
   reproduit ici à des fins de révision personnelle.
+- Dans le chapitre **trois champs**, les parties B et C transcrivent le polycopié « Champ
+  magnétique » de la même école, et la partie D reprend deux de ses tests : questions, données et
+  barème d'origine, énoncés reformulés, schémas redessinés, corrigés rédigés ici. Ses exercices de
+  la partie G sont adaptés des chapitres 8, 9, 18 et 22 du manuel cité ci-dessous.
 - Les **explications ajoutées** (partie A), les **applications** (partie E), la **méthode**
   (partie F), les **figures SVG** et les **scripts** sont de l'auteur de ce dépôt.
 - Les **exercices de la partie G** sont *adaptés* — énoncés réécrits en français, corrigés

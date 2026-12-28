@@ -4,6 +4,9 @@
 *.epub
 *.djvu
 
+# documents sources (polycopiés, tests, manuel) : jamais versionnés, quel que soit le format
+originaux/
+
 # divers
 .DS_Store
 node_modules/

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 130" width="560" height="130" role="img" aria-label="Symboles : vecteur sortant et vecteur entrant">
+<title>Symboles : vecteur sortant et vecteur entrant</title>
+<style>
+text{font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px}
+.it{font-family:ui-serif,Georgia,"Times New Roman",serif;font-style:italic}
+@media (prefers-color-scheme:dark){.s-ink{stroke:#e8e8ea}.f-ink{fill:#e8e8ea}.s-mut{stroke:#a3abb6}.f-mut{fill:#a3abb6}.s-pos{stroke:#ff8a7a}.f-pos{fill:#ff8a7a}.s-neg{stroke:#7fb3ff}.f-neg{fill:#7fb3ff}.s-acc{stroke:#4fc08d}.f-acc{fill:#4fc08d}.s-soft{stroke:#6b7280}.f-soft{fill:#6b7280}.s-ora{stroke:#ffb067}.f-ora{fill:#ffb067}}
+</style>
+<circle cx="130.0" cy="50.0" r="24.0" fill="#ffffff" stroke="#1d4ed8" class="s-neg" stroke-width="2.20"></circle><circle cx="130.0" cy="50.0" r="6.7" fill="#1d4ed8" class="f-neg"/><circle cx="430.0" cy="50.0" r="24.0" fill="#ffffff" stroke="#1d4ed8" class="s-neg" stroke-width="2.20"></circle><line x1="413.0" y1="33.0" x2="447.0" y2="67.0" stroke="#1d4ed8" class="s-neg" stroke-width="2.20" stroke-linecap="round"></line><line x1="413.0" y1="67.0" x2="447.0" y2="33.0" stroke="#1d4ed8" class="s-neg" stroke-width="2.20" stroke-linecap="round"></line><text x="130.0" y="98.0" text-anchor="middle" style="font-size:13.0px" fill="#1d1d20" class="f-ink"><tspan class='it'>sort</tspan> de la feuille, vers toi</text><text x="130.0" y="118.0" text-anchor="middle" style="font-size:12.0px" fill="#55606e" class="f-mut">(la pointe de la flèche)</text><text x="430.0" y="98.0" text-anchor="middle" style="font-size:13.0px" fill="#1d1d20" class="f-ink"><tspan class='it'>entre</tspan> dans la feuille</text><text x="430.0" y="118.0" text-anchor="middle" style="font-size:12.0px" fill="#55606e" class="f-mut">(l'empennage de la flèche)</text>
+</svg>

@@ -49,7 +49,10 @@ Trois règles qui expliquent tous les choix techniques :
 └── assets/site.css               (à la racine du dépôt) CSS des pages d'index
 ```
 
-Exemple existant : `S6FR/physique/champ/`. Les niveaux sont des sections (`S6FR` = S6 section
+Exemples existants : `S6FR/physique/champ/` et `S6FR/physique/trois-champs/` (ce dernier ajoute une
+rubrique « Les tests » : dans la partie D, un `##` par exercice de test, suivi d'un `### Corrigé`).
+Les documents sources (polycopiés, tests, manuel) se posent dans `<niveau>/<matière>/originaux/`,
+que `.gitignore` exclut entièrement. Les niveaux sont des sections (`S6FR` = S6 section
 française). `build-index.py` balaie ces trois niveaux de répertoires et régénère tous les index.
 
 ## 3. Prérequis
