@@ -312,6 +312,17 @@ montage build/apercu/*.png -tile 3x -geometry 640x+5+5 -background '#ddd' build/
 Les collisions de texte, les flèches hors cadre et les étiquettes superposées ne se voient que
 comme ça. C'est l'étape la plus longue, et la seule qui fasse la différence.
 
+Trois choses apprises avec la vidéo de `trois-champs/` :
+
+- **Les figures du chapitre se réutilisent** : `figure()` (dans `trois-champs/video/dessins.py`) pose
+  un SVG de `figures/` dans l'image et en retire les légendes. Inkscape ne rogne pas un `<svg>`
+  imbriqué : ce qui dépasse se voit, il faut l'ôter et non compter sur le cadre.
+- **Relire tous les plans, pas seulement le dernier de chaque scène.** Boucler sur `range(len(ph))`
+  au lieu de `len(ph)-1` et passer tous les SVG à inkscape en une fois : 145 plans en moins d'une
+  minute.
+- **Si un chapitre contient des tests corrigés**, les exemples de la vidéo posent les mêmes types de
+  questions avec d'autres nombres, pour ne pas en donner les réponses.
+
 ### Une seconde vidéo pour le même chapitre
 
 Un chapitre peut avoir plusieurs vidéos : un dossier par vidéo, à côté de `video/`

@@ -10,6 +10,7 @@ une scène ne refait que ce qui a changé (effacer build/frames et build/segs
 pour forcer un rendu complet).
 """
 import json, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 if len(sys.argv) < 2:
@@ -79,7 +80,8 @@ print("plans : %d  ·  animés : %d  ·  images à produire : %d"
 if todo:
     lst = os.path.join(BUILD, "_todo.txt")
     open(lst, "w").write("\n".join(todo))
-    sh("sh", "-c", "xargs -P 8 -I{} inkscape --export-type=png --export-width=1920 {} "
+    # par lots : le démarrage d'inkscape coûte bien plus cher que le rendu d'une image
+    sh("sh", "-c", "xargs -P 8 -n 30 inkscape --export-type=png --export-width=1920 "
                    "< %s 2>/dev/null" % lst)
     rate = [p for p in todo if not os.path.exists(p[:-4] + ".png")]
     if rate:
@@ -105,20 +107,23 @@ for m in man:
     fin = int(round(cum * 24))
     m["frames24"] = fin - prev
     prev = fin
-for i, m in enumerate(man):
+def segment(m):
     m["seg"] = os.path.join(SEGS, "%02d-%02d.mp4" % (m["si"], m["pi"]))
     if os.path.exists(m["seg"]):
-        continue
+        return
     if m["anime"]:
         a = ["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-framerate", str(FPS),
              "-i", os.path.join(m["dir"], "%03d.png")]
     else:
         a = ["ffmpeg", "-y", "-v", "error", "-loop", "1",
              "-i", os.path.join(m["dir"], "000.png")]
+    tmp = m["seg"] + ".tmp.mp4"            # renommé à la fin : jamais de segment tronqué
     sh(*(a + ["-frames:v", str(m["frames24"]), "-vf", "fps=24,format=yuv420p",
-              "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", m["seg"]]))
-    if (i + 1) % 20 == 0:
-        print("  segments : %d/%d" % (i + 1, len(man)))
+              "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-threads", "2", tmp]))
+    os.rename(tmp, m["seg"])
+
+with ThreadPoolExecutor(4) as ex:
+    list(ex.map(segment, man))
 print("segments vidéo prêts.")
 
 # -------------------------------------------------- 5. montage

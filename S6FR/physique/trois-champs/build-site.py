@@ -14,6 +14,9 @@ KJS  = os.path.join(VEND, "katex.min.js")
 # KaTeX rend les formules exactement comme LaTeX ; sans node ni vendor/, on retombe sur MathML
 KATEX = bool(shutil.which("node")) and os.path.exists(KCSS) and os.path.exists(KJS)
 
+# identifiant YouTube de la vidéo du chapitre (sources dans video/) ; vide = pas de page vidéo
+VIDEO_YT = "KvR9rY_ZitQ"
+
 # ---------------------------------------------------------------- markdown -> html
 def pandoc(md):
     if not md.strip():
@@ -229,6 +232,28 @@ intro += """
 > - Tu bloques sur une formule → le **Formulaire**, puis le **lexique** (A.13).
 """
 add("accueil", "Pour commencer", "Accueil", H(intro))
+
+# ---- la vidéo du chapitre (hébergée sur YouTube, non répertoriée)
+if VIDEO_YT:
+    add("video", "Pour commencer", "La vidéo du chapitre", H("""## La vidéo du chapitre
+
+> **TL;DR.** Vingt minutes qui reprennent les trois champs dans l'ordre, avec sept exemples chiffrés.
+> Fil directeur : un proton dans un cyclotron, accéléré par un champ électrique, dévié par un champ
+> magnétique, et sur lequel la gravitation ne compte pas.
+
+<div class="ytbox"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="Champs magnétique, gravitationnel et électrique — cours complet" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+Les sept exemples posent les mêmes types de questions que les deux tests, avec **d'autres nombres** :
+tu peux donc regarder la vidéo avant de faire les tests, elle n'en donne pas les réponses.
+
+> **À retenir pour les exercices**
+>
+> - Peser la Lune et mesurer $g$ avec un pendule → test 1, exercice 5.
+> - Deux ions dans le sel → test 1, exercice 4, et test 2, liaison Cu–O.
+> - Séparer deux couleurs → test 2, séparer les couleurs. Le condensateur → test 1, exercice 1.
+> - Le champ d'un fil, puis d'un solénoïde, et l'exploitation d'un tableau → test 1, exercice 3, et tout le devoir du test 2.
+> - Le proton du cyclotron → test 1, exercice 2.
+""" % VIDEO_YT))
 
 # ---- parties de cours (A, B, E, F) : une page par ## (ou par ### s'il n'y a qu'un ##)
 def add_partie(key, group, skip=(), kind="cours"):
