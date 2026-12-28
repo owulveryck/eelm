@@ -160,11 +160,10 @@ Règles de rédaction :
   `<title>`) et fournit les consignes des boutons en bas de page. **Ne rien éditer dans `ia/`.**
   Sur un énoncé, la consigne demande des indices, pas la solution. S'y ajoutent les données JSON-LD
   (`LearningResource`) et `llms.txt` à la racine, écrit par `build-index.py`.
-- **Bouton Gemini** : `gemini.google.com/guided-learning?query=…` n'est **pas documenté par Google**
-  et n'a pas été essayé ici. Avec une simple adresse du cours dans la question, l'utilisateur a vu
-  le bon mode s'ouvrir, mais sans le cours (cause non établie) : on y met donc le texte entier de la page (refus du serveur entre 16 000 et 20 000
-  caractères encodés ; au-delà de 15 000, pas de `query`). Le texte est aussi copié, et la marche à
-  suivre (coller si la zone est vide) s'affiche **avant** d'ouvrir Gemini.
+- **Bouton Gemini** : `gemini.google.com/guided-learning` ouvre bien le mode « apprendre », mais
+  `?query=…` y est **ignoré** (essayé par l'utilisateur, avec l'adresse puis avec le texte entier) :
+  ne pas y revenir sans nouvel essai réel. Le bouton copie donc la page et affiche la marche à
+  suivre (ouvrir, coller, envoyer) **avant** d'ouvrir Gemini.
 
 ## 6. Les figures SVG
 

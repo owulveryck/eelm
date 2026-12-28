@@ -9,8 +9,8 @@ l'on donne ce lien n'en lit qu'un morceau, et pas forcément le bon. On publie d
                    figures remplacées par leur description ; c'est le lien à donner à une IA
   ia/index.html    la liste de ces pages, avec l'ancre correspondante
 
-et on fournit aux boutons « pour une IA » la consigne prête à coller de chaque page, que le bouton
-Gemini passe aussi, texte du cours compris, dans l'adresse. Les données JSON-LD (schema.org) décrivent le tout.
+et on fournit aux boutons « pour une IA » la consigne prête à coller de chaque page, texte
+du cours compris. Les données JSON-LD (schema.org) décrivent le tout.
 """
 import glob, html, json, os, re, subprocess
 

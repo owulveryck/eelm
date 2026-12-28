@@ -4309,8 +4309,8 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span><span class="vlist-
         <button id="iapage">Copier la page pour une IA</button>
         <div id="etapes" hidden>
           <ol>
-            <li id="copiee">La page du cours est copiée.</li>
-            <li>Ouvre Gemini. Si le cours n'est pas déjà dans la zone de texte, <strong>colle-le</strong>
+            <li id="copiee">C'est fait : la page du cours est copiée.</li>
+            <li>Ouvre Gemini et <strong>colle</strong> dans la zone de texte
                 (appui long puis « Coller », ou Ctrl+V).</li>
             <li>Ajoute ta question si tu en as une, puis envoie.</li>
           </ol>
@@ -4395,15 +4395,12 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span><span class="vlist-
   document.getElementById('iapage').onclick = function(){
     copie(consignes[ids[cur]], 'Page copiée ! Colle-la dans ton IA et ajoute ta question si tu en as une.');
   };
-  // Gemini : la page entière va dans l'adresse (non documenté par Google ; refus constaté entre 16 000 et
-  // 20 000 caractères) et dans le presse-papiers. La marche à suivre s'affiche avant de quitter la page.
+  // Gemini ignore un texte passé dans l'adresse (essayé) : on copie la page, et la marche à suivre
+  // s'affiche ici avant d'ouvrir Gemini, sinon personne ne la voit.
   var etapes = document.getElementById('etapes'), copiee = document.getElementById('copiee');
   document.getElementById('gemini').onclick = function(){
-    var texte = consignes[ids[cur]], q = encodeURIComponent(texte);
-    copiee.textContent = copieDirecte(texte) ? 'La page du cours est copiée.'
+    copiee.textContent = copieDirecte(consignes[ids[cur]]) ? 'C\'est fait : la page du cours est copiée.'
       : 'La copie automatique est bloquée : touche d\'abord « Copier la page pour une IA ».';
-    document.getElementById('ouvrir').href = 'https://gemini.google.com/guided-learning'
-      + (q.length <= 15000 ? '?query=' + q : '');
     etapes.hidden = false;
   };
   document.getElementById('burger').onclick = function(){ side.classList.toggle('open'); };
