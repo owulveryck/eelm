@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A.3. Le pendule : mesurer g avec une ficelle — Champs magnétique, gravitationnel et électrique</title>
+<link rel="canonical" href="https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/cours-trois-champs.html#a-3-le-pendule-mesurer-g-avec-une-ficelle">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "A.3. Le pendule : mesurer g avec une ficelle", "url": "https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/ia/a-3-le-pendule-mesurer-g-avec-une-ficelle.html", "inLanguage": "fr", "educationalLevel": "S6 (École européenne, section française)", "learningResourceType": "Cours", "about": "physique", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "mainEntityOfPage": "https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/cours-trois-champs.html#a-3-le-pendule-mesurer-g-avec-une-ficelle", "isPartOf": {"@type": "LearningResource", "name": "Champs magnétique, gravitationnel et électrique", "url": "https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/cours-trois-champs.html"}}</script>
+<style>body{max-width:760px;margin:24px auto;padding:0 18px;font:17px/1.6 Georgia,serif;color:#1d1d20}
+table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:5px 9px}
+blockquote{margin:16px 0;padding:4px 16px;border-left:4px solid #ee7d23;background:#fbf7ef}
+.note{font:14px/1.5 sans-serif;color:#55606e;border:1px solid #ddd;padding:8px 14px}</style>
+</head>
+<body>
+<div class="note">
+<p>Version texte d'une page de cours, faite pour être lue par un assistant IA. Les formules sont en LaTeX entre $…$ et les figures sont décrites.</p>
+<p>Chapitre : Champs magnétique, gravitationnel et électrique. Lecteur : élève de S6 à l&#x27;École européenne, section française. C&#x27;est une page de cours. L&#x27;élève cherche sans doute une explication plus simple, pas à pas, avec un exemple, en gardant les notations du cours.</p>
+<p>Page illustrée : <a href="https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/cours-trois-champs.html#a-3-le-pendule-mesurer-g-avec-une-ficelle">https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/cours-trois-champs.html#a-3-le-pendule-mesurer-g-avec-une-ficelle</a></p>
+</div>
+<h2 id="a.3.-le-pendule-mesurer-g-avec-une-ficelle">A.3. Le pendule : mesurer $g$ avec une ficelle</h2>
+<blockquote>
+<p><strong>TL;DR.</strong> La période d’un pendule ne dépend que de sa longueur et de la pesanteur : $T = 2\pi\sqrt{l/g}$. En la retournant, on obtient $g = 4\pi^{2}l/T^{2}$ : un fil, un poids et un chronomètre suffisent.</p>
+</blockquote>
+<p>Un pendule simple, c’est une petite masse au bout d’un fil. La <strong>période</strong> $T$ est la durée d’un aller-retour <strong>complet</strong> : de la gauche à la droite, puis retour à gauche.</p>
+<p>[Figure — Animation : Un pendule simple. La période ne dépend ni de la masse, ni de l’amplitude tant qu’elle reste petite. Le schéma montre : Animation : le pendule simple (image : https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/figures/anim-01-pendule.svg)]</p>
+<p>$$T = 2\pi\sqrt{\frac{l}{g}}$$</p>
+<h3 id="isoler-g-pas-à-pas">Isoler $g$, pas à pas</h3>
+<p>$g$ est sous une racine et au dénominateur. On procède dans l’ordre :</p>
+<ol type="1">
+<li>on met <strong>tout</strong> au carré : $T^{2} = 4\pi^{2}\,\dfrac{l}{g}$ ;</li>
+<li>on multiplie par $g$ : $g\,T^{2} = 4\pi^{2}\,l$ ;</li>
+<li>on divise par $T^{2}$ :</li>
+</ol>
+<p>$$g = \frac{4\pi^{2}\,l}{T^{2}}$$</p>
+<blockquote>
+<p><strong>Astuce.</strong> Vérifie avec les unités : $l$ en mètres divisé par $T^{2}$ en secondes au carré donne des $\mathrm{m\,s^{-2}}$. C’est bien l’unité de $g$. Si tu trouves autre chose, tu t’es trompé en isolant.</p>
+</blockquote>
+<h3 id="pourquoi-répéter-la-mesure-dix-fois">Pourquoi répéter la mesure dix fois ?</h3>
+<p>Ton doigt ne part jamais exactement au bon moment. Une fois tu mesures un peu trop, une fois un peu trop peu. En faisant la <strong>moyenne</strong>, ces petits écarts se compensent en grande partie :</p>
+<p>$$T_{\mathrm{moy}} = \frac{T_1 + T_2 + \dots + T_N}{N}$$</p>
+<blockquote>
+<p><strong>À retenir pour les exercices</strong></p>
+<ul>
+<li>$T = 2\pi\sqrt{l/g}$, d’où $g = \dfrac{4\pi^{2}l}{T^{2}}$ ; $l$ en <strong>mètres</strong>, $T$ en <strong>secondes</strong>.</li>
+<li>Le facteur 2 et le $\pi$ sont eux aussi mis au carré : $(2\pi)^{2} = 4\pi^{2} \approx 39{,}5$.</li>
+<li>Moyenne = somme divisée par le <strong>nombre de mesures</strong>. On garde un chiffre de plus pendant le calcul, on arrondit à la fin.</li>
+<li>Repère : un pendule d’un mètre bat presque exactement avec une période de deux secondes.</li>
+</ul>
+</blockquote>
+</body>
+</html>

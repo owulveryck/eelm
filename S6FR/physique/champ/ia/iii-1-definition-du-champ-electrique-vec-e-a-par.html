@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>III.1. Définition du champ électrique E à partir de la force électrostatique Fel — Champ électrique</title>
+<link rel="canonical" href="https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#iii-1-definition-du-champ-electrique-vec-e-a-par">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "III.1. Définition du champ électrique E à partir de la force électrostatique Fel", "url": "https://owulveryck.github.io/eelm/S6FR/physique/champ/ia/iii-1-definition-du-champ-electrique-vec-e-a-par.html", "inLanguage": "fr", "educationalLevel": "S6 (École européenne, section française)", "learningResourceType": "Cours", "about": "physique", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "mainEntityOfPage": "https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#iii-1-definition-du-champ-electrique-vec-e-a-par", "isPartOf": {"@type": "LearningResource", "name": "Champ électrique", "url": "https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html"}}</script>
+<style>body{max-width:760px;margin:24px auto;padding:0 18px;font:17px/1.6 Georgia,serif;color:#1d1d20}
+table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:5px 9px}
+blockquote{margin:16px 0;padding:4px 16px;border-left:4px solid #ee7d23;background:#fbf7ef}
+.note{font:14px/1.5 sans-serif;color:#55606e;border:1px solid #ddd;padding:8px 14px}</style>
+</head>
+<body>
+<div class="note">
+<p>Version texte d'une page de cours, faite pour être lue par un assistant IA. Les formules sont en LaTeX entre $…$ et les figures sont décrites.</p>
+<p>Chapitre : Champ électrique. Lecteur : élève de S6 à l&#x27;École européenne, section française. C&#x27;est une page de cours. L&#x27;élève cherche sans doute une explication plus simple, pas à pas, avec un exemple, en gardant les notations du cours.</p>
+<p>Page illustrée : <a href="https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#iii-1-definition-du-champ-electrique-vec-e-a-par">https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#iii-1-definition-du-champ-electrique-vec-e-a-par</a></p>
+</div>
+<h2 id="iii.1.-définition-du-champ-électrique-vece-à-partir-de-la-force-électrostatique-vecf_el">III.1. Définition du champ électrique $\vec{E}$ à partir de la force électrostatique $\vec{F_{el}}$</h2>
+<blockquote>
+<p><strong>TL;DR.</strong> La ligne de cours la plus dense du chapitre : elle contient <strong>deux</strong> façons de calculer la même force — $\vec{F} = q\,\vec{E}$ quand on connaît le champ, la loi de Coulomb quand on connaît la charge source. En simplifiant par $q$, on obtient le champ lui-même.</p>
+</blockquote>
+<p>La force électrostatique $\vec{F_{el}}$ exercée par une charge $Q$ sur une charge $q$ placée dans un champ électrique $\vec{E}$ (la distance entre les deux charges est notée $r$) s’exprime :</p>
+<p>$$\boxed{\;\vec{F_{el}} = q \times \vec{E} = k\,\frac{Q \cdot q}{r^{2}}\,\vec{u}\;}
+\qquad \text{où} \quad k = \frac{1}{4\pi\varepsilon_{0}\varepsilon_{r}}$$</p>
+<p>[Figure — Force électrostatique exercée par la charge $Q$ sur la charge $q$ : $\vec{u}$ est le vecteur unitaire dirigé de $Q$ vers $q$. Le schéma montre : Force electrostatique entre deux charges ponctuelles (image : https://owulveryck.github.io/eelm/S6FR/physique/champ/figures/01-force-coulomb.svg)]</p>
+<blockquote>
+<p><strong>En clair.</strong> Cette ligne contient <strong>deux</strong> façons de calculer la même force. La première, $\vec{F_{el}} = q\,\vec{E}$, se lit : <em>« la force subie par la charge $q$, c’est le champ qui règne à cet endroit, multiplié par la charge »</em>. C’est la plus utile quand on connaît déjà $\vec{E}$ (par exemple entre deux plaques). La seconde, $k\,\dfrac{Q q}{r^{2}}\,\vec{u}$, est la <strong>loi de Coulomb</strong> : elle sert quand on connaît la charge source $Q$ et la distance $r$. Le signe du produit $Q \cdot q$ s’occupe tout seul du sens : positif → répulsion (dans le sens de $\vec{u}$), négatif → attraction (sens opposé). Voir A.5. La constante $\varepsilon_{r}$ décrit le milieu : elle vaut 1 dans le vide, presque 1 dans l’air (on garde donc $k \approx 9{,}0 \times 10^{9}$), mais 80 dans l’eau — qui affaiblit donc 80 fois les forces électriques. C’est pourquoi le sel se dissout.</p>
+</blockquote>
+<p><strong>Expression vectorielle du champ électrique $\vec{E}$ :</strong></p>
+<p>$$q \times \vec{E} = k\,\frac{Q \times q}{r^{2}}\,\vec{u}
+\qquad \text{donc} \qquad
+\vec{E} = k\,\frac{Q}{r^{2}}\,\vec{u}$$</p>
+<blockquote>
+<p><strong>En clair.</strong> On a simplement <strong>simplifié par $q$</strong> des deux côtés. Et c’est tout l’intérêt de la manœuvre : dans le résultat, <strong>$q$ a disparu</strong>. Le champ créé par $Q$ ne dépend plus que de $Q$ et de l’endroit où on regarde ($r$) — plus du tout de la charge qu’on y pose. C’est bien une propriété de l’espace (voir A.7).</p>
+</blockquote>
+<blockquote>
+<p><strong>À retenir pour les exercices</strong></p>
+<ul>
+<li>$\vec{F_{el}} = q\,\vec{E} = k\,\dfrac{Q \cdot q}{r^{2}}\,\vec{u}$, et après simplification par $q$ : $\vec{E} = k\,\dfrac{Q}{r^{2}}\,\vec{u}$.</li>
+<li>$k = \dfrac{1}{4\pi\varepsilon_{0}\varepsilon_{r}} \approx 9{,}0 \times 10^{9}$ dans le vide et dans l’air ($\varepsilon_{r} \approx 1$) ; dans l’eau $\varepsilon_{r} = 80$, les forces sont 80 fois plus faibles.</li>
+<li>Choisir sa formule : le champ est donné (plaques, énoncé) → $\vec{F} = q\,\vec{E}$ ; la source et la distance sont données → Coulomb.</li>
+<li>Dans l’expression de $\vec{E}$, la charge d’essai <strong>a disparu</strong> : le champ ne dépend que de $Q$ et de $r$.</li>
+</ul>
+</blockquote>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A.9. Potentiel V, tension U : l&#x27;analogie de l&#x27;altitude — Champ électrique</title>
+<link rel="canonical" href="https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#a-9-potentiel-v-tension-u-l-analogie-de-l-altitu">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "A.9. Potentiel V, tension U : l'analogie de l'altitude", "url": "https://owulveryck.github.io/eelm/S6FR/physique/champ/ia/a-9-potentiel-v-tension-u-l-analogie-de-l-altitu.html", "inLanguage": "fr", "educationalLevel": "S6 (École européenne, section française)", "learningResourceType": "Cours", "about": "physique", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "mainEntityOfPage": "https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#a-9-potentiel-v-tension-u-l-analogie-de-l-altitu", "isPartOf": {"@type": "LearningResource", "name": "Champ électrique", "url": "https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html"}}</script>
+<style>body{max-width:760px;margin:24px auto;padding:0 18px;font:17px/1.6 Georgia,serif;color:#1d1d20}
+table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:5px 9px}
+blockquote{margin:16px 0;padding:4px 16px;border-left:4px solid #ee7d23;background:#fbf7ef}
+.note{font:14px/1.5 sans-serif;color:#55606e;border:1px solid #ddd;padding:8px 14px}</style>
+</head>
+<body>
+<div class="note">
+<p>Version texte d'une page de cours, faite pour être lue par un assistant IA. Les formules sont en LaTeX entre $…$ et les figures sont décrites.</p>
+<p>Chapitre : Champ électrique. Lecteur : élève de S6 à l&#x27;École européenne, section française. C&#x27;est une page de cours. L&#x27;élève cherche sans doute une explication plus simple, pas à pas, avec un exemple, en gardant les notations du cours.</p>
+<p>Page illustrée : <a href="https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#a-9-potentiel-v-tension-u-l-analogie-de-l-altitu">https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#a-9-potentiel-v-tension-u-l-analogie-de-l-altitu</a></p>
+</div>
+<h2 id="a.9.-potentiel-v-tension-u-lanalogie-de-laltitude">A.9. Potentiel $V$, tension $U$ : l’analogie de l’altitude</h2>
+<blockquote>
+<p><strong>TL;DR.</strong> La partie la plus abstraite du chapitre, rendue simple par une seule analogie : le <strong>potentiel</strong> est une altitude, la <strong>tension</strong> une dénivelée, le <strong>champ</strong> une pente. Tout le reste en découle, y compris $E = U/d$ et $W = q\,\Delta V$.</p>
+</blockquote>
+<p>C’est la partie la plus abstraite du chapitre, et l’analogie du relief la rend simple.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Relief, randonnée</th>
+<th>Électricité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>l’<strong>altitude</strong> d’un point (en m)</td>
+<td>le <strong>potentiel</strong> $V$ d’un point (en volts)</td>
+</tr>
+<tr class="even">
+<td>la <strong>dénivelée</strong> entre deux points</td>
+<td>la <strong>tension</strong> $U = V_A - V_B$ (en volts)</td>
+</tr>
+<tr class="odd">
+<td>les <strong>courbes de niveau</strong> (même altitude)</td>
+<td>les <strong>surfaces équipotentielles</strong> (même potentiel)</td>
+</tr>
+<tr class="even">
+<td>la <strong>pente</strong> (forte si les courbes sont serrées)</td>
+<td>le <strong>champ</strong> $E$ (fort si les équipotentielles sont serrées)</td>
+</tr>
+<tr class="odd">
+<td>une bille roule vers le <strong>bas</strong></td>
+<td>une charge $+$ est poussée vers les <strong>potentiels bas</strong></td>
+</tr>
+</tbody>
+</table>
+<p>[Figure — À gauche une carte d’altitude, à droite le champ entre deux plaques : c’est la même géométrie. Le schéma montre : Analogie entre courbes de niveau et surfaces équipotentielles (image : https://owulveryck.github.io/eelm/S6FR/physique/champ/figures/26-potentiel-analogie.svg)]</p>
+<p>Deux conséquences qu’il faut savoir énoncer :</p>
+<ul>
+<li><strong>le champ est toujours perpendiculaire aux équipotentielles</strong> (la ligne de plus grande pente coupe les courbes de niveau à angle droit) ;</li>
+<li><strong>le champ pointe vers les potentiels décroissants</strong> (ça descend), donc de la plaque $\oplus$ vers la plaque $\ominus$.</li>
+</ul>
+<blockquote>
+<p><strong>Et le volt, au fait ?</strong> $1\ \mathrm{V} = 1\ \mathrm{J\,C^{-1}}$ : une tension de 1 volt signifie qu’un coulomb de charge gagne (ou perd) 1 joule d’énergie en passant d’un point à l’autre. Une pile de 4,5 V donne donc 4,5 J à chaque coulomb qui la traverse.</p>
+</blockquote>
+<h3 id="le-potentiel-créé-par-une-charge-ponctuelle">Le potentiel créé par une charge ponctuelle</h3>
+<p>On peut donner au potentiel une valeur <em>absolue</em>, et pas seulement des différences. Par convention, on décide que le potentiel vaut <strong>zéro à l’infini</strong> — c’est-à-dire très loin de toute charge. Alors :</p>
+<blockquote>
+<p>Le potentiel $V$ en un point est le travail qu’il faut fournir pour amener <strong>un coulomb</strong> de charge positive depuis l’infini jusqu’à ce point.</p>
+</blockquote>
+<p>Autour d’une charge ponctuelle $Q$, à la distance $r$ :</p>
+<p>$$\boxed{\;V = k\,\frac{Q}{r}\;}
+\qquad\text{à comparer à}\qquad
+E = k\,\frac{\lvert Q \rvert}{r^{2}}$$</p>
+<p>Trois remarques qui évitent bien des erreurs :</p>
+<ul>
+<li>Le potentiel décroît en $1/r$, le champ en $1/r^{2}$ : <strong>ce ne sont pas les mêmes courbes</strong>.</li>
+<li>$V$ est un <strong>scalaire</strong> (un simple nombre, avec un signe), alors que $\vec{E}$ est un vecteur. Pour additionner les potentiels de plusieurs charges, on additionne donc de <strong>simples nombres</strong> — c’est bien plus facile que d’additionner des vecteurs.</li>
+<li>Le signe de $V$ est celui de $Q$ : positif autour d’une charge positive, <strong>négatif</strong> autour d’une charge négative. Pourquoi ? Pour approcher une charge $+$ d’une charge $+$, il faut pousser : on fournit de l’énergie, donc $V&gt;0$. Pour l’approcher d’une charge $-$, elle est attirée : c’est elle qui fournit le travail, donc $V&lt;0$.</li>
+</ul>
+<h3 id="travail-et-énergie-w-qdelta-v">Travail et énergie : $W = q\,\Delta V$</h3>
+<p>C’est la formule qui relie l’électricité à l’énergie, et elle découle directement de la définition du volt :</p>
+<p>$$\Delta W = q \times \Delta V$$</p>
+<p>Si une charge de 2 C passe d’un point à 50 V à un point à 35 V, elle perd $2 \times 15 = 30$ J, convertis en énergie cinétique (ou en chaleur, dans un conducteur).</p>
+<blockquote>
+<p><strong>Conséquence utile.</strong> Si une charge se déplace <strong>le long d’une équipotentielle</strong>, $\Delta V = 0$, donc $W = 0$ : <em>aucun travail n’est nécessaire</em>. Exactement comme marcher à flanc de colline en suivant une courbe de niveau.</p>
+</blockquote>
+<h3 id="un-conducteur-chargé-la-charge-est-en-surface-le-champ-est-nul-dedans">Un conducteur chargé : la charge est en surface, le champ est nul dedans</h3>
+<p>Pose une charge $Q$ sur une sphère métallique isolée. Les charges, qui se repoussent, s’écartent le plus possible : elles se répartissent <strong>uniformément sur la surface</strong>. Il en résulte deux faits que les exercices adorent :</p>
+<p>[Figure — Pour une sphère conductrice chargée : le potentiel est constant à l’intérieur puis décroît en $1/r$ ; le champ est nul à l’intérieur puis décroît en $1/r^{2}$. Le schéma montre : Potentiel et champ autour d’une sphere conductrice chargee (image : https://owulveryck.github.io/eelm/S6FR/physique/champ/figures/33-sphere-conductrice.svg)]</p>
+<ul>
+<li><strong>À l’intérieur du métal, le champ électrique est nul</strong> et le potentiel est le même partout. (S’il ne l’était pas, les électrons libres se déplaceraient jusqu’à ce que ce soit vrai.) C’est le principe de la <em>cage de Faraday</em> : dans une voiture ou un avion frappé par la foudre, on est protégé.</li>
+<li><strong>À l’extérieur, tout se passe comme si toute la charge était concentrée au centre</strong> : on applique les formules de la charge ponctuelle, avec $r$ mesuré depuis le centre.</li>
+</ul>
+<p>Le lien entre les deux graphiques n’est pas un hasard : le champ est la <strong>pente</strong> du potentiel,</p>
+<p>$$E = -\frac{\Delta V}{\Delta r}$$</p>
+<p>Le signe moins dit simplement que le champ est dirigé <strong>vers les potentiels décroissants</strong> — c’est la version mathématique de « ça descend » (A.9). Là où le potentiel est constant (dans le métal), la pente est nulle, donc $E = 0$.</p>
+<blockquote>
+<p><strong>Exemple résolu 2 — le dôme d’un générateur de Van de Graaff.</strong> <em>Le dôme est une sphère de rayon $20\ \mathrm{cm}$ portant une charge de $15\ \mathrm{µC}$. Quel est le champ à sa surface ?</em> $$E = k\,\frac{\lvert Q \rvert}{r^{2}} = \frac{9{,}0 \times 10^{9} \times 15 \times 10^{-6}}{(0{,}20)^{2}} = \frac{1{,}35 \times 10^{5}}{4{,}0 \times 10^{-2}} \approx 3{,}4 \times 10^{6}\ \mathrm{V\,m^{-1}}$$ C’est au-dessus du seuil de claquage de l’air sec ($3{,}0 \times 10^{6}\ \mathrm{V\,m^{-1}}$) : des étincelles vont jaillir.</p>
+<p><strong>Exemple résolu 3 — le potentiel d’une sphère.</strong> <em>Une sphère conductrice isolée de rayon $12\ \mathrm{cm}$ reçoit une charge de $0{,}16\ \mathrm{nC}$. Quel est son potentiel ?</em> $$V = k\,\frac{Q}{r} = \frac{9{,}0 \times 10^{9} \times 0{,}16 \times 10^{-9}}{0{,}12} = \frac{1{,}44}{0{,}12} = 12\ \mathrm{V}$$ Tout le métal est à 12 V, surface comprise.</p>
+</blockquote>
+<h3 id="entre-deux-plaques-e-ud">Entre deux plaques : $E = U/d$</h3>
+<p>Deux plaques parallèles reliées à un générateur forment un <strong>condensateur plan</strong>. Entre elles, le champ est <strong>uniforme</strong> : même direction, même sens, même valeur partout.</p>
+<p>[Figure — En doublant la tension on double le champ ; la formule $E = U/d$ se lit comme une pente. Le schéma montre : Le champ entre deux plaques vaut U divisé par d (image : https://owulveryck.github.io/eelm/S6FR/physique/champ/figures/25-tension-plaques.svg)]</p>
+<p>$$E = \frac{U}{d}$$</p>
+<p>Cela se lit comme une pente : « on descend de $U$ volts en parcourant $d$ mètres ». Donc :</p>
+<ul>
+<li>on <strong>double la tension</strong> $U$ → le champ <strong>double</strong> ;</li>
+<li>on <strong>rapproche les plaques</strong> (on divise $d$ par 2) → le champ <strong>double</strong> aussi.</li>
+</ul>
+<p>C’est pour cela qu’un petit condensateur avec des plaques très proches peut produire un champ énorme avec une pile ordinaire.</p>
+<blockquote>
+<p><strong>À retenir pour les exercices</strong></p>
+<ul>
+<li>$V = k\,\dfrac{Q}{r}$ (zéro à l’infini) : un <strong>nombre</strong> avec un signe, donc les potentiels de plusieurs charges s’additionnent <strong>sans vecteurs</strong>. $V$ décroît en $1/r$, $E$ en $1/r^{2}$ : ce ne sont pas les mêmes courbes.</li>
+<li>$U = V_A - V_B$ est une <strong>différence</strong> ; $W = q\,\Delta V$ donne l’énergie échangée. Le long d’une équipotentielle, $\Delta V = 0$ donc $W = 0$.</li>
+<li>$E = \dfrac{U}{d}$ entre deux plaques, et plus généralement $E = -\dfrac{\Delta V}{\Delta r}$ : le champ est la <strong>pente</strong> du potentiel et pointe vers les potentiels <strong>décroissants</strong>.</li>
+<li>Conducteur chargé : $E = 0$ à l’intérieur et $V$ y est constant ; à l’extérieur, tout se passe comme si la charge était <strong>au centre</strong>.</li>
+<li>$1\ \mathrm{V} = 1\ \mathrm{J\,C^{-1}}$ : un coulomb qui passe sous 1 volt échange 1 joule.</li>
+</ul>
+</blockquote>
+</body>
+</html>

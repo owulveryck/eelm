@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Champ électrique — Physique S6</title>
+<link rel="alternate" type="text/html" title="Version texte, pour les assistants IA" href="ia/index.html">
+<script type="application/ld+json"><!--JSONLD--></script>
 <!--KATEXCSS-->
 <style>
 :root{
@@ -121,6 +123,15 @@ tbody tr:nth-child(even){background:#fcfaf6}
 #foot button:hover{border-color:var(--orange)}
 #tab{margin-left:auto;background:var(--orange-soft);color:#5a3300;font-family:var(--sans);font-size:13px;
      font-weight:700;padding:6px 16px;border-radius:6px 6px 0 0}
+/* boutons « pour une IA » */
+#ia{max-width:860px;margin:34px auto 0;background:#eef5ff;border:1px solid #cfdef5;border-radius:10px;
+    padding:14px 18px;font-family:var(--sans);font-size:14px;line-height:1.5}
+#ia p{margin:0 0 10px} #ia p:last-child{margin:8px 0 0;color:var(--mut);font-size:12.5px}
+#ia button,#ia a{display:inline-block;font:600 14px/1.4 var(--sans);background:#fff;color:var(--blue);
+    border:2px solid var(--blue);border-radius:999px;padding:8px 16px;margin:0 8px 6px 0;cursor:pointer;
+    text-decoration:none}
+#ia a,#ia button:hover{background:var(--blue);color:#fff}
+#side .texte{display:block;margin:0 16px 4px;font-family:var(--sans);font-size:12px;color:var(--mut)}
 /* responsive */
 @media (max-width:900px){
   #burger{display:block}
@@ -135,7 +146,7 @@ tbody tr:nth-child(even){background:#fcfaf6}
   color:#8a8077;line-height:1.7}
 #legal a{color:#8a8077}
 @media print{
-  #side,#top,#foot,.solbtn{display:none}
+  #side,#top,#foot,#ia,.solbtn{display:none}
   #legal{display:block}
   .pane{display:block!important;page-break-after:always}
   main{box-shadow:none}
@@ -152,11 +163,20 @@ tbody tr:nth-child(even){background:#fcfaf6}
 <div id="wrap">
   <nav id="side">
     <input id="filtre" type="search" placeholder="filtrer le menu…" aria-label="Filtrer">
+    <a class="texte" href="ia/index.html">Version texte (pour une IA)</a>
     <!--NAV-->
   </nav>
   <main>
     <div class="inner">
       <!--PANES-->
+      <div id="ia">
+        <p><strong>Pas clair ?</strong> Demande à une IA de t'expliquer cette page.</p>
+        <a id="gemini" href="https://gemini.google.com/guided-learning" target="_blank" rel="noopener">Explique-moi avec Gemini</a>
+        <button id="ialien">Copier le lien pour une IA</button>
+        <button id="iapage">Copier la page pour une IA</button>
+        <p id="iamsg" role="status">Avec une autre IA : colle le lien, ou la page entière si elle n'ouvre pas les liens.
+        Une IA peut se tromper : en cas de désaccord, vérifie avec le corrigé ou ton professeur.</p>
+      </div>
       <div id="foot">
         <button id="prev">← Précédent</button>
         <button id="next">Suivant →</button>
@@ -170,6 +190,7 @@ tbody tr:nth-child(even){background:#fcfaf6}
     </div>
   </main>
 </div>
+<script type="application/json" id="consignes"><!--CONSIGNES--></script>
 <script>
 (function(){
   var panes = Array.prototype.slice.call(document.querySelectorAll('.pane'));
@@ -201,6 +222,43 @@ tbody tr:nth-child(even){background:#fcfaf6}
     if(e.key === 'ArrowLeft')  location.hash = ids[(cur - 1 + N) % N];
     if(e.key === 'ArrowRight') location.hash = ids[(cur + 1) % N];
   });
+  // ---- boutons « pour une IA »
+  var consignes = JSON.parse(document.getElementById('consignes').textContent);
+  var iamsg = document.getElementById('iamsg'), aide = iamsg.innerHTML, retour;
+  function dire(s){
+    iamsg.textContent = s;
+    clearTimeout(retour);
+    retour = setTimeout(function(){ iamsg.innerHTML = aide; }, 15000);
+  }
+  function copieDirecte(texte){              // immédiate : marche aussi hors ligne et avant d'ouvrir un onglet
+    var z = document.createElement('textarea'), fait = false;
+    z.value = texte; z.readOnly = true; z.style.position = 'fixed'; z.style.top = '0'; z.style.opacity = '0';
+    document.body.appendChild(z); z.select(); z.setSelectionRange(0, texte.length);
+    try { fait = document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(z);
+    return fait;
+  }
+  function copie(texte, ok){
+    function fin(fait){
+      dire(fait ? ok : 'La copie est bloquée par le navigateur : utilise « Version texte » en haut du menu.');
+    }
+    if(navigator.clipboard && window.isSecureContext)
+      navigator.clipboard.writeText(texte).then(function(){ fin(true); }, function(){ fin(copieDirecte(texte)); });
+    else fin(copieDirecte(texte));
+  }
+  document.getElementById('ialien').onclick = function(){
+    copie('<!--IA-->' + ids[cur] + '.html', 'Lien copié ! Colle-le dans ton IA, puis écris ta question.');
+  };
+  document.getElementById('iapage').onclick = function(){
+    copie(consignes[ids[cur]][0], 'Page copiée ! Colle-la dans ton IA, puis écris ta question à la fin.');
+  };
+  // Gemini : question dans l'adresse (non documenté par Google) et page entière dans le presse-papiers
+  document.getElementById('gemini').onclick = function(){
+    var c = consignes[ids[cur]];
+    this.href = 'https://gemini.google.com/guided-learning?query=' + encodeURIComponent(c[1]);
+    dire(copieDirecte(c[0]) ? 'Gemini s\'ouvre. Si la question n\'y est pas déjà écrite, colle : toute la page est copiée.'
+                            : 'Gemini s\'ouvre. Si la question n\'y est pas déjà écrite, reviens copier la page.');
+  };
   document.getElementById('burger').onclick = function(){ side.classList.toggle('open'); };
   document.getElementById('filtre').oninput = function(){
     var q = this.value.toLowerCase().trim();

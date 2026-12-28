@@ -45,6 +45,7 @@ Trois règles qui expliquent tous les choix techniques :
 │   └── build/                    travail intermédiaire — non versionné
 ├── video-test/                   une seconde vidéo : la révision avant le test (cf. §8)
 ├── cours-<chapitre>.mp4          la vidéo produite — non versionnée (hébergée sur YouTube)
+├── ia/*.html                     la version texte, une page par page du cours (générée, cf. §5)
 ├── index.html, figures.html      générés par build-index.py
 └── assets/site.css               (à la racine du dépôt) CSS des pages d'index
 ```
@@ -153,6 +154,15 @@ Règles de rédaction :
   `SOL_RETENIR` (bas des corrigés) en début de fichier, indexés par id de page. Ces pages sont
   assemblées morceau par morceau, elles n'ont donc pas d'ancre dans le Markdown.
 - **Figures des corrigés** : `FIGMAP`, indexé par numéro d'exercice de la partie G.
+- **Version pour les IA** (`outils/ia.py`, commun aux chapitres) : la page du cours est trop lourde
+  pour un assistant, et son `#ancre` n'est jamais transmise au serveur. `ia.publie()` écrit donc
+  `ia/<id>.html` pour chaque page (formules en LaTeX, figures remplacées par leur légende et leur
+  `<title>`) et fournit les consignes des boutons en bas de page. **Ne rien éditer dans `ia/`.**
+  Sur un énoncé, la consigne demande des indices, pas la solution. S'y ajoutent les données JSON-LD
+  (`LearningResource`) et `llms.txt` à la racine, écrit par `build-index.py`.
+- **Bouton Gemini** : `gemini.google.com/guided-learning?query=…` n'est **pas documenté par Google**
+  et n'a pas été essayé ici. Le bouton copie donc toujours la page entière dans le presse-papiers :
+  si Gemini s'ouvre vide, il suffit de coller.
 
 ## 6. Les figures SVG
 
@@ -189,7 +199,7 @@ Pour la vidéo du chapitre, voir §8.
 
 Dans `build-site.py`, les points à adapter pour un nouveau chapitre : le nom du `.md` et du `.html`
 en tête de fichier, le titre dans `site-template.html` (`<header id="top">`), `FIGMAP`,
-`EXO_TLDR`, `SOL_RETENIR`, et les noms de parties s'ils diffèrent.
+`EXO_TLDR`, `SOL_RETENIR`, le titre et la matière dans `POUR_IA`, et les noms de parties s'ils diffèrent.
 
 ## 8. La vidéo du chapitre
 
@@ -348,13 +358,13 @@ Deux choses apprises en fabriquant celle-ci :
 
 La vidéo (≈ 30 Mo) **n'est pas versionnée** : elle est envoyée sur YouTube en **non répertorié**,
 et la page d'accueil du chapitre l'intègre dans un lecteur `youtube-nocookie.com`. C'est la seule
-ressource externe tolérée par `check-site.py`. Les sous-titres `.srt` produits à côté du `.mp4`
+ressource externe chargée par la page (`check-site.py` y veille ; Gemini n'est qu'un lien). Les sous-titres `.srt` produits à côté du `.mp4`
 sont à charger dans YouTube (ils ne sont pas extraits automatiquement de la vidéo).
 
 ## 9. Avant de pousser
 
 ```bash
-python3 check-site.py       # équilibre des balises, ids, liens, formules non rendues, PDF
+python3 check-site.py       # équilibre des balises, ids, liens, formules non rendues, ia/, PDF
 git status --short
 ```
 

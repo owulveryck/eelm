@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A.10. Unités, préfixes et pièges de calcul — Champ électrique</title>
+<link rel="canonical" href="https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#a-10-unites-prefixes-et-pieges-de-calcul">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "A.10. Unités, préfixes et pièges de calcul", "url": "https://owulveryck.github.io/eelm/S6FR/physique/champ/ia/a-10-unites-prefixes-et-pieges-de-calcul.html", "inLanguage": "fr", "educationalLevel": "S6 (École européenne, section française)", "learningResourceType": "Cours", "about": "physique", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "mainEntityOfPage": "https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#a-10-unites-prefixes-et-pieges-de-calcul", "isPartOf": {"@type": "LearningResource", "name": "Champ électrique", "url": "https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html"}}</script>
+<style>body{max-width:760px;margin:24px auto;padding:0 18px;font:17px/1.6 Georgia,serif;color:#1d1d20}
+table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:5px 9px}
+blockquote{margin:16px 0;padding:4px 16px;border-left:4px solid #ee7d23;background:#fbf7ef}
+.note{font:14px/1.5 sans-serif;color:#55606e;border:1px solid #ddd;padding:8px 14px}</style>
+</head>
+<body>
+<div class="note">
+<p>Version texte d'une page de cours, faite pour être lue par un assistant IA. Les formules sont en LaTeX entre $…$ et les figures sont décrites.</p>
+<p>Chapitre : Champ électrique. Lecteur : élève de S6 à l&#x27;École européenne, section française. C&#x27;est une page de cours. L&#x27;élève cherche sans doute une explication plus simple, pas à pas, avec un exemple, en gardant les notations du cours.</p>
+<p>Page illustrée : <a href="https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#a-10-unites-prefixes-et-pieges-de-calcul">https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#a-10-unites-prefixes-et-pieges-de-calcul</a></p>
+</div>
+<h2 id="a.10.-unités-préfixes-et-pièges-de-calcul">A.10. Unités, préfixes et pièges de calcul</h2>
+<blockquote>
+<p><strong>TL;DR.</strong> La liste de contrôle à passer <strong>avant</strong> d’appuyer sur la calculatrice : les préfixes, les conversions, et le piège du carré sur les puissances de 10 — l’erreur numéro un des copies.</p>
+</blockquote>
+<p>Avant tout calcul, <strong>tout convertir dans les unités du Système International</strong> : mètre, seconde, kilogramme, coulomb, volt.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Préfixe</th>
+<th>Symbole</th>
+<th>Multiplie par</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>nano</td>
+<td>n</td>
+<td>$10^{-9}$</td>
+<td>$5\ \mathrm{nC} = 5 \times 10^{-9}\ \mathrm{C}$</td>
+</tr>
+<tr class="even">
+<td>micro</td>
+<td>µ</td>
+<td>$10^{-6}$</td>
+<td>$2\ \mathrm{µC} = 2 \times 10^{-6}\ \mathrm{C}$</td>
+</tr>
+<tr class="odd">
+<td>milli</td>
+<td>m</td>
+<td>$10^{-3}$</td>
+<td>$2{,}76\ \mathrm{mm} = 2{,}76 \times 10^{-3}\ \mathrm{m}$</td>
+</tr>
+<tr class="even">
+<td>centi</td>
+<td>c</td>
+<td>$10^{-2}$</td>
+<td>$5\ \mathrm{cm} = 5 \times 10^{-2}\ \mathrm{m} = 0{,}05\ \mathrm{m}$</td>
+</tr>
+<tr class="odd">
+<td>kilo</td>
+<td>k</td>
+<td>$10^{3}$</td>
+<td>$3\ \mathrm{kV} = 3000\ \mathrm{V}$</td>
+</tr>
+<tr class="even">
+<td>méga</td>
+<td>M</td>
+<td>$10^{6}$</td>
+<td>$1\ \mathrm{MV} = 10^{6}\ \mathrm{V}$</td>
+</tr>
+</tbody>
+</table>
+<p>Rappels de calcul sur les puissances de 10 :</p>
+<p>$$10^{a} \times 10^{b} = 10^{a+b}
+\qquad \frac{10^{a}}{10^{b}} = 10^{a-b}
+\qquad \left(10^{a}\right)^{2} = 10^{2a}$$</p>
+<p>Exemple typique du chapitre : $\left(2 \times 10^{-2}\right)^{2} = 4 \times 10^{-4}$ — <strong>le carré porte aussi sur la puissance de 10</strong>, c’est l’erreur n°1 des copies.</p>
+<blockquote>
+<p><strong>À retenir pour les exercices</strong></p>
+<ul>
+<li>Préfixes : n $= 10^{-9}$, µ $= 10^{-6}$, m $= 10^{-3}$, c $= 10^{-2}$, k $= 10^{3}$, M $= 10^{6}$.</li>
+<li>Tout en unités SI avant de calculer : <strong>m</strong>, <strong>kg</strong>, <strong>s</strong>, <strong>C</strong>, <strong>V</strong>. Des cm ou des nC ne se mettent jamais dans une formule.</li>
+<li>$(2 \times 10^{-2})^{2} = 4 \times 10^{-4}$ : le carré porte <strong>aussi</strong> sur la puissance de 10.</li>
+<li>$10^{a} \times 10^{b} = 10^{a+b}$, $\dfrac{10^{a}}{10^{b}} = 10^{a-b}$, $\left(10^{a}\right)^{2} = 10^{2a}$.</li>
+</ul>
+</blockquote>
+</body>
+</html>

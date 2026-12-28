@@ -1,0 +1,18 @@
+# EELM — ressources de révision
+
+> Cours de lycée en français (École européenne), avec exercices et corrigés. Formules en LaTeX.
+
+Les pages cours-*.html sont très lourdes (dessins et formules rendues) : lire plutôt la version
+texte ci-dessous. À l'ancre #x d'une page de cours correspond le fichier ia/x.html du même dossier.
+
+## Champ électrique (Physique, S6 — section française)
+
+- [Version texte](https://owulveryck.github.io/eelm/S6FR/physique/champ/ia/index.html): sommaire, une petite page par notion, exercice ou corrigé
+- [Chapitre complet](https://owulveryck.github.io/eelm/S6FR/physique/champ/champ-electrique.md): tout le cours en un seul fichier Markdown
+- [Page illustrée](https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html): pour un lecteur humain
+
+## Champs magnétique, gravitationnel et électrique (Physique, S6 — section française)
+
+- [Version texte](https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/ia/index.html): sommaire, une petite page par notion, exercice ou corrigé
+- [Chapitre complet](https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/trois-champs.md): tout le cours en un seul fichier Markdown
+- [Page illustrée](https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/cours-trois-champs.html): pour un lecteur humain

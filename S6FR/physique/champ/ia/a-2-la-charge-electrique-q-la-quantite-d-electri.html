@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A.2. La charge électrique q : la « quantité d&#x27;électricité » — Champ électrique</title>
+<link rel="canonical" href="https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#a-2-la-charge-electrique-q-la-quantite-d-electri">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "A.2. La charge électrique q : la « quantité d'électricité »", "url": "https://owulveryck.github.io/eelm/S6FR/physique/champ/ia/a-2-la-charge-electrique-q-la-quantite-d-electri.html", "inLanguage": "fr", "educationalLevel": "S6 (École européenne, section française)", "learningResourceType": "Cours", "about": "physique", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "mainEntityOfPage": "https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#a-2-la-charge-electrique-q-la-quantite-d-electri", "isPartOf": {"@type": "LearningResource", "name": "Champ électrique", "url": "https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html"}}</script>
+<style>body{max-width:760px;margin:24px auto;padding:0 18px;font:17px/1.6 Georgia,serif;color:#1d1d20}
+table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:5px 9px}
+blockquote{margin:16px 0;padding:4px 16px;border-left:4px solid #ee7d23;background:#fbf7ef}
+.note{font:14px/1.5 sans-serif;color:#55606e;border:1px solid #ddd;padding:8px 14px}</style>
+</head>
+<body>
+<div class="note">
+<p>Version texte d'une page de cours, faite pour être lue par un assistant IA. Les formules sont en LaTeX entre $…$ et les figures sont décrites.</p>
+<p>Chapitre : Champ électrique. Lecteur : élève de S6 à l&#x27;École européenne, section française. C&#x27;est une page de cours. L&#x27;élève cherche sans doute une explication plus simple, pas à pas, avec un exemple, en gardant les notations du cours.</p>
+<p>Page illustrée : <a href="https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#a-2-la-charge-electrique-q-la-quantite-d-electri">https://owulveryck.github.io/eelm/S6FR/physique/champ/cours-champ-electrique.html#a-2-la-charge-electrique-q-la-quantite-d-electri</a></p>
+</div>
+<h2 id="a.2.-la-charge-électrique-q-la-quantité-délectricité">A.2. La charge électrique $q$ : la « quantité d’électricité »</h2>
+<blockquote>
+<p><strong>TL;DR.</strong> D’où vient la charge (des électrons arrachés à un objet et donnés à un autre), comment on la mesure (le coulomb), pourquoi elle n’existe que par paquets indivisibles, et quels ordres de grandeur sont réalistes en électrostatique.</p>
+</blockquote>
+<h3 id="elle-vient-des-atomes">Elle vient des atomes</h3>
+<p>Toute la matière est faite d’atomes, et un atome contient :</p>
+<table>
+<thead>
+<tr class="header">
+<th>Particule</th>
+<th>Où ?</th>
+<th>Charge</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>proton</strong></td>
+<td>dans le noyau</td>
+<td>positive, $+e$</td>
+</tr>
+<tr class="even">
+<td><strong>neutron</strong></td>
+<td>dans le noyau</td>
+<td>nulle (neutre)</td>
+</tr>
+<tr class="odd">
+<td><strong>électron</strong></td>
+<td>autour du noyau</td>
+<td>négative, $-e$</td>
+</tr>
+</tbody>
+</table>
+<p>Dans un atome normal, il y a <strong>autant d’électrons que de protons</strong> : les charges se compensent exactement, l’atome est <strong>neutre</strong>. C’est pour cela qu’un objet ordinaire ne colle à rien.</p>
+<p>Mais les électrons extérieurs sont peu retenus : en frottant deux matériaux, on en <strong>arrache</strong> à l’un pour les <strong>donner</strong> à l’autre.</p>
+<ul>
+<li>L’objet qui <strong>perd</strong> des électrons devient <strong>positif</strong> (il lui manque du négatif).</li>
+<li>L’objet qui <strong>gagne</strong> des électrons devient <strong>négatif</strong>.</li>
+</ul>
+<p>[Figure — Un atome neutre, un ion positif (il a perdu un électron) et un ion négatif (il en a gagné un). Le schéma montre : Atome neutre, ion positif et ion négatif (image : https://owulveryck.github.io/eelm/S6FR/physique/champ/figures/20-atome-charges.svg)]</p>
+<blockquote>
+<p><strong>À retenir.</strong> On ne « fabrique » jamais de charge : on <strong>déplace</strong> des électrons d’un objet à l’autre. Ce qui est positif quelque part manque ailleurs.</p>
+</blockquote>
+<h3 id="comment-un-objet-se-charge-t-il-concrètement">Comment un objet se charge-t-il, concrètement ?</h3>
+<p>Quand tu frottes une règle en plastique sur un pull ou sur tes cheveux, le frottement multiplie les contacts entre les deux surfaces. Les électrons les moins retenus passent d’un matériau à l’autre, toujours dans le même sens pour un couple de matériaux donné.</p>
+<p>[Figure — Le frottement ne crée pas de charge : il transfère des électrons d’un objet à l’autre. Le schéma montre : Comment un objet se charge par frottement (image : https://owulveryck.github.io/eelm/S6FR/physique/champ/figures/30-charge-par-frottement.svg)]</p>
+<p>La règle en plastique <strong>gagne</strong> des électrons : elle devient négative. Le chiffon, qui en a perdu autant, devient positif <strong>de la même quantité</strong>. Expérimentalement : une tige de polythène frottée devient négative, une tige d’acétate de cellulose devient positive.</p>
+<p><strong>Pourquoi seulement avec du plastique ?</strong> Essaie de charger une tige métallique en la tenant dans la main : impossible. Il faut distinguer :</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Conducteur (métaux, eau salée, corps humain)</th>
+<th>Isolant (plastique, verre, air sec)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Électrons libres</td>
+<td>nombreux</td>
+<td>très peu</td>
+</tr>
+<tr class="even">
+<td>Une charge déposée dessus</td>
+<td><strong>se répartit</strong> sur tout l’objet et peut s’échapper</td>
+<td><strong>reste sur place</strong> : c’est une charge <em>statique</em></td>
+</tr>
+<tr class="odd">
+<td>Peut-on le charger par frottement ?</td>
+<td>seulement s’il est <strong>isolé</strong> du sol</td>
+<td>oui, facilement</td>
+</tr>
+</tbody>
+</table>
+<p>Ton corps et la Terre conduisent (mal, mais suffisamment) : toute charge déposée sur une tige métallique tenue à la main s’écoule immédiatement vers le sol.</p>
+<blockquote>
+<p><strong>La mise à la terre.</strong> Relier un conducteur à la Terre, c’est lui imposer le potentiel <strong>zéro</strong> : les électrons en excès partent vers le sol, ou en viennent, jusqu’à ce que la tension soit nulle. C’est ce que fait la broche de terre d’une prise électrique, et c’est pour cela qu’on relie à la terre les camions-citernes avant de les remplir : sans cela, l’électricité statique accumulée par le frottement du liquide pourrait produire une étincelle.</p>
+</blockquote>
+<h3 id="son-unité-le-coulomb">Son unité : le coulomb</h3>
+<p>La charge se note $q$ (ou $Q$) et se mesure en <strong>coulombs</strong>, symbole $\mathrm{C}$.</p>
+<p>La plus petite charge qu’on puisse isoler est celle d’un électron, appelée <strong>charge élémentaire</strong> :</p>
+<p>$$e = 1{,}60 \times 10^{-19}\ \mathrm{C}$$</p>
+<p>Toutes les charges sont des <strong>multiples entiers</strong> de $e$ :</p>
+<p>$$q = n \times e \qquad (n \text{ entier : } 1,\ 2,\ 3,\ \dots)$$</p>
+<p>On dit que la charge est <strong>quantifiée</strong> : elle existe par « paquets », jamais en morceaux de paquet — comme on ne peut pas acheter un demi-centime. C’est précisément ce que l’expérience de Millikan, étudiée plus loin, a prouvé.</p>
+<h3 id="des-ordres-de-grandeur-pour-sy-retrouver">Des ordres de grandeur pour s’y retrouver</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objet</th>
+<th>Charge approximative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>un électron</td>
+<td>$-1{,}6 \times 10^{-19}\ \mathrm{C}$</td>
+</tr>
+<tr class="even">
+<td>un proton</td>
+<td>$+1{,}6 \times 10^{-19}\ \mathrm{C}$</td>
+</tr>
+<tr class="odd">
+<td>un ballon frotté sur un pull</td>
+<td>$\approx 10^{-8}\ \mathrm{C}$, soit environ 60 milliards d’électrons en trop</td>
+</tr>
+<tr class="even">
+<td>ce qui traverse une ampoule en 1 s (0,5 A)</td>
+<td>$0{,}5\ \mathrm{C}$</td>
+</tr>
+<tr class="odd">
+<td>un éclair</td>
+<td>de 1 à 20 C</td>
+</tr>
+</tbody>
+</table>
+<p>Le coulomb est donc une <strong>énorme</strong> unité quand il s’agit d’électricité statique : en pratique on manipule des nC ($10^{-9}$ C) ou des µC ($10^{-6}$ C).</p>
+<blockquote>
+<p><strong>Notation du cours.</strong> Quand deux charges interviennent, on note souvent <strong>$Q$</strong> celle qui <em>crée</em> le champ (la « source ») et <strong>$q$</strong> celle qu’on <em>pose dedans</em> pour voir ce qui lui arrive (la « charge d’essai »). C’est une convention de lecture, pas une différence de nature.</p>
+</blockquote>
+<blockquote>
+<p><strong>À retenir pour les exercices</strong></p>
+<ul>
+<li>$e = 1{,}60 \times 10^{-19}\ \mathrm{C}$ et $q = n\,e$ : pour passer d’un nombre d’électrons à une charge, et dans l’autre sens $n = q/e$.</li>
+<li>Perdre des électrons → <strong>positif</strong> ; en gagner → <strong>négatif</strong>. Aucune charge n’est créée, elle est <strong>transférée</strong> : les deux objets portent des charges opposées.</li>
+<li>En électrostatique on travaille en <strong>nC</strong> ($10^{-9}$ C) et en <strong>µC</strong> ($10^{-6}$ C) : convertir en coulombs <strong>avant</strong> tout calcul.</li>
+<li><strong>Conducteur</strong> : les charges circulent et s’échappent vers la terre. <strong>Isolant</strong> : elles restent sur place, et c’est ce qui rend la charge <em>statique</em> possible.</li>
+</ul>
+</blockquote>
+</body>
+</html>

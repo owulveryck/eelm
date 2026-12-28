@@ -32,7 +32,7 @@ cp -r S6FR/physique/champ/vendor $NIV/$MAT/$CHAP/
 ```
 
 Adapter dans `build-site.py` : le nom du `.md` et du `.html` de sortie, et vider `FIGMAP`,
-`EXO_TLDR`, `SOL_RETENIR`. Adapter le titre dans `site-template.html` (`<header id="top">`).
+`EXO_TLDR`, `SOL_RETENIR` ; changer le titre et la matière dans `POUR_IA`. Adapter le titre dans `site-template.html` (`<header id="top">`).
 
 ## Étape 2 — le Markdown
 

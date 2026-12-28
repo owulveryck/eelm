@@ -5,6 +5,9 @@
 import os, re, subprocess, html, sys, shutil, tempfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ROOT, "..", "..", "..", "outils"))
+import ia                                    # version texte et consignes pour les assistants IA
+
 MD   = os.path.join(ROOT, "trois-champs.md")
 OUT  = os.path.join(ROOT, "cours-trois-champs.html")
 FIGS = os.path.join(ROOT, "figures")
@@ -68,8 +71,11 @@ def classify(h):
         return '<blockquote class="%s">%s<strong>%s</strong>' % (cls, m.group(1), t)
     return re.sub(r"<blockquote>(\s*<p>)<strong>([^<]*)</strong>", rep, h)
 
+SOURCES = {}        # page rendue -> son Markdown, pour la version « IA »
 def H(md):
-    return classify(embed_figures(pandoc(md)))
+    h = classify(embed_figures(pandoc(md)))
+    SOURCES[h] = md
+    return h
 
 # ---------------------------------------------------------------- decoupage du markdown
 src = open(MD, encoding="utf-8").read()
@@ -97,7 +103,8 @@ def clean(md):
 
 PAGES = []          # (id, group, title, html, kind)  kind: cours | exo | sol
 def add(pid, group, title, body_html, kind="cours", extra=None):
-    PAGES.append(dict(id=pid, group=group, title=title, html=body_html, kind=kind, extra=extra or {}))
+    PAGES.append(dict(id=pid, group=group, title=title, html=body_html, md=SOURCES[body_html],
+                      kind=kind, extra=extra or {}))
 
 def plain(t):
     """enleve le balisage mathematique pour l'affichage dans le menu"""
@@ -440,9 +447,25 @@ def _uniq_head(m):
     return '%sid="%s"' % (pre, hid)
 panes = re.sub(r'(<h[1-4] )id="([^"]+)"', _uniq_head, panes)
 
+# ---- version texte (ia/) et consignes des boutons « pour une IA »
+def pour_ia(p):
+    md, e = p["md"], p["extra"]
+    if p["id"] in EXO_TLDR:
+        md += "\n\n**Ce que ça fait travailler.** " + EXO_TLDR[p["id"]]
+    if p["kind"] == "sol" and e.get("fig"):
+        md += "\n\n![%s](figures/%s)" % (e["cap"] or "", e["fig"])
+    if p["id"] in SOL_RETENIR:
+        md += "\n\n**À retenir.** " + SOL_RETENIR[p["id"]]
+    lie = ([("Corrigé", e["sol"])] if e.get("sol") else []) + ([("Énoncé", e["exo"])] if e.get("exo") else [])
+    return dict(id=p["id"], group=p["group"], title=plain(p["title"]), kind=p["kind"], md=md, lie=lie)
+POUR_IA = (ROOT, os.path.basename(OUT), "Champs magnétique, gravitationnel et électrique", "physique", [pour_ia(p) for p in PAGES])
+CONSIGNES, JSONLD = ia.publie(*POUR_IA), ia.jsonld_chapitre(*POUR_IA)
+
 tpl = open(os.path.join(ROOT, "site-template.html"), encoding="utf-8").read()
 out = (tpl.replace("<!--NAV-->", nav).replace("<!--PANES-->", panes)
-          .replace("<!--NPAGES-->", str(len(PAGES))))
+          .replace("<!--NPAGES-->", str(len(PAGES)))
+          .replace("<!--CONSIGNES-->", CONSIGNES).replace("<!--JSONLD-->", JSONLD)
+          .replace("<!--IA-->", ia.adresse(ROOT, "ia/")))
 
 if KATEX:
     out = out.replace("<!--KATEXCSS-->", "<style>\n" + open(KCSS, encoding="utf-8").read() + "\n</style>")

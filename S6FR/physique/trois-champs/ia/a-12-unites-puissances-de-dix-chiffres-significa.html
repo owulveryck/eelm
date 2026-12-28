@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A.12. Unités, puissances de dix, chiffres significatifs — Champs magnétique, gravitationnel et électrique</title>
+<link rel="canonical" href="https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/cours-trois-champs.html#a-12-unites-puissances-de-dix-chiffres-significa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "A.12. Unités, puissances de dix, chiffres significatifs", "url": "https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/ia/a-12-unites-puissances-de-dix-chiffres-significa.html", "inLanguage": "fr", "educationalLevel": "S6 (École européenne, section française)", "learningResourceType": "Cours", "about": "physique", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "mainEntityOfPage": "https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/cours-trois-champs.html#a-12-unites-puissances-de-dix-chiffres-significa", "isPartOf": {"@type": "LearningResource", "name": "Champs magnétique, gravitationnel et électrique", "url": "https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/cours-trois-champs.html"}}</script>
+<style>body{max-width:760px;margin:24px auto;padding:0 18px;font:17px/1.6 Georgia,serif;color:#1d1d20}
+table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:5px 9px}
+blockquote{margin:16px 0;padding:4px 16px;border-left:4px solid #ee7d23;background:#fbf7ef}
+.note{font:14px/1.5 sans-serif;color:#55606e;border:1px solid #ddd;padding:8px 14px}</style>
+</head>
+<body>
+<div class="note">
+<p>Version texte d'une page de cours, faite pour être lue par un assistant IA. Les formules sont en LaTeX entre $…$ et les figures sont décrites.</p>
+<p>Chapitre : Champs magnétique, gravitationnel et électrique. Lecteur : élève de S6 à l&#x27;École européenne, section française. C&#x27;est une page de cours. L&#x27;élève cherche sans doute une explication plus simple, pas à pas, avec un exemple, en gardant les notations du cours.</p>
+<p>Page illustrée : <a href="https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/cours-trois-champs.html#a-12-unites-puissances-de-dix-chiffres-significa">https://owulveryck.github.io/eelm/S6FR/physique/trois-champs/cours-trois-champs.html#a-12-unites-puissances-de-dix-chiffres-significa</a></p>
+</div>
+<h2 id="a.12.-unités-puissances-de-dix-chiffres-significatifs">A.12. Unités, puissances de dix, chiffres significatifs</h2>
+<blockquote>
+<p><strong>TL;DR.</strong> Les tests notent « un nombre cohérent de chiffres significatifs et l’unité ». La règle : le résultat ne peut pas être plus précis que la <strong>moins précise</strong> des données.</p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Préfixe</th>
+<th>h</th>
+<th>da</th>
+<th>d</th>
+<th>c</th>
+<th>m</th>
+<th>µ</th>
+<th>n</th>
+<th>p</th>
+<th>f</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Facteur</td>
+<td>$10^{2}$</td>
+<td>$10^{1}$</td>
+<td>$10^{-1}$</td>
+<td>$10^{-2}$</td>
+<td>$10^{-3}$</td>
+<td>$10^{-6}$</td>
+<td>$10^{-9}$</td>
+<td>$10^{-12}$</td>
+<td>$10^{-15}$</td>
+</tr>
+</tbody>
+</table>
+<h3 id="compter-les-chiffres-significatifs">Compter les chiffres significatifs</h3>
+<p>On compte tous les chiffres à partir du premier qui n’est pas zéro. $0{,}0070$ en a deux ; $2{,}0$ en a deux ; $2$ en a un seul ; $6{,}371 \times 10^{3}$ en a quatre. Les puissances de dix ne comptent pas.</p>
+<p>Un nombre <strong>compté</strong> (800 spires, 4 couches) est exact : il ne limite rien. Les constantes non plus, si on les prend avec assez de chiffres.</p>
+<blockquote>
+<p><strong>Exemple résolu.</strong> <em>$B = \mu_0 N I / L$ avec $N = 800$, $I = 2{,}0\ \mathrm{A}$ et $L = 70\ \mathrm{cm}$.</em> La calculatrice donne $0{,}00287231\ \mathrm{T}$. Les données $2{,}0$ et $70$ ont deux chiffres significatifs, donc $B = 2{,}9 \times 10^{-3}\ \mathrm{T}$, soit $2{,}9\ \mathrm{mT}$.</p>
+</blockquote>
+<h3 id="présenter-un-calcul">Présenter un calcul</h3>
+<p>Les deux tests l’écrivent en toutes lettres : <strong>formule littérale, calcul, résultat arrondi, unité</strong>. Dans cet ordre :</p>
+<p>$$B = \frac{\mu_0\,N\,I}{L} \;\longrightarrow\; B = \frac{4\pi \times 10^{-7} \times 800 \times 2{,}0}{0{,}70} \;\longrightarrow\; B = 2{,}9 \times 10^{-3}\ \mathrm{T}$$</p>
+<blockquote>
+<p><strong>À retenir pour les exercices</strong></p>
+<ul>
+<li>Formule en lettres → nombres en SI → résultat → unité. Même avec une erreur de calcul, la formule rapporte des points.</li>
+<li>Arrondir <strong>à la fin</strong>, jamais au milieu : garder un ou deux chiffres de plus dans les étapes.</li>
+<li>$\mu_0 = 4\pi \times 10^{-7}$ : taper $4 \times \pi \times 10^{-7}$ à la calculatrice, pas $4 \times 10^{-7}$.</li>
+<li>Mettre au carré une puissance de dix double l’exposant : $(186{,}7 \times 10^{-12})^{2} = 3{,}486 \times 10^{-20}$.</li>
+</ul>
+</blockquote>
+</body>
+</html>

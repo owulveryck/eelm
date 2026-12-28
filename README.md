@@ -8,6 +8,10 @@ animées), explications ajoutées pour qu'un élève puisse travailler seul, et 
 Chaque chapitre produit une page HTML autonome : pas de serveur, pas de connexion, pas de
 JavaScript nécessaire pour lire les formules. Le fichier s'ouvre aussi bien depuis une clé USB.
 
+Au bas de chaque page, un élève peut demander une explication à une IA : bouton Gemini, ou copie du
+lien ou du texte de la page pour un autre assistant. Une version texte (`ia/`) et un fichier
+[`llms.txt`](llms.txt) sont prévus pour elles.
+
 ## Contenu
 
 | Niveau | Matière | Chapitre | |
@@ -22,6 +26,7 @@ S6FR/physique/champ/
 ├── figures/                     39 figures SVG, dont 11 animées (SMIL)
 ├── build-site.py                génère le HTML à partir du Markdown
 ├── site-template.html           gabarit (CSS et navigation)
+├── ia/                          version texte générée, page par page, pour les assistants IA
 └── vendor/                      KaTeX (JS + CSS avec polices intégrées)
 ```
 

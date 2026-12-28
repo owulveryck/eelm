@@ -7,10 +7,11 @@ Contrôle, pour chaque <niveau>/<matière>/<chapitre>/cours-*.html :
   - l'unicité des id et la validité des liens internes ;
   - l'absence de formule non rendue (du LaTeX brut visible) ;
   - la présence d'un TL;DR et d'un « à retenir » sur chaque page ;
-  - l'autonomie du fichier (aucune ressource externe, hors lecteur YouTube du chapitre) ;
+  - la version texte pour les IA (ia/) : une page par page du cours, bien formée, JSON-LD valide ;
+  - l'autonomie du fichier (aucune ressource externe, hors lecteur YouTube et bouton Gemini) ;
 et, pour le dépôt entier, qu'aucun PDF n'est suivi par git.
 """
-import glob, os, re, subprocess, sys
+import glob, json, os, re, subprocess, sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -74,11 +75,34 @@ def verifie(path):
     if sans:
         pb.append("pages sans TL;DR ni « à retenir » : %s" % sans[:5])
 
+    # version texte : même liste de pages, liens valides, plus aucun dessin ni formule rendue
+    dia = os.path.join(os.path.dirname(path), "ia")
+    noms = {re.search(r'id="([^"]+)"', s).group(1) + ".html" for s in pages}
+    la = set(os.listdir(dia)) - {"index.html"} if os.path.isdir(dia) else set()
+    if noms != la:
+        pb.append("version texte (ia/) incomplète ou périmée : %s" % sorted(noms ^ la)[:5])
+    for f, x in [("page illustrée", h)] + [("ia/" + f, open(os.path.join(dia, f), encoding="utf-8").read())
+                                           for f in sorted(noms & la) + (["index.html"] if la else [])]:
+        try:
+            for j in re.findall(r'<script type="application/(?:ld\+)?json"[^>]*>(.*?)</script>', x, re.S):
+                json.loads(j)
+        except ValueError as e:
+            pb.append("JSON invalide, %s : %s" % (f, e))
+        if x is h:
+            continue
+        b = Balises(); b.feed(x)
+        if b.pile or b.err or re.search(r'<svg|<img|<iframe|class="math|FINDEPAGE', x):
+            pb.append("page texte mal formée : " + f)
+        mort = [a for a in re.findall(r'href="([\w.-]+\.html)"', x) if a not in la | {"index.html"}]
+        if mort:
+            pb.append("lien mort dans %s : %s" % (f, mort[:3]))
+
     ext = re.findall(r'(?:src|href)="(https?:)?//[^"]+"', h)
     ext = [e for e in re.findall(r'(?:src|href)="([^"#]+)"', h)
            if e.startswith("http") or e.startswith("//")]
     # tolérés : les liens de licence et de dépôt, et le seul lecteur vidéo de la page
-    tol = ("creativecommons.org", "github.com", "youtube-nocookie.com/embed/")
+    tol = ("creativecommons.org", "github.com", "youtube-nocookie.com/embed/",
+           "gemini.google.com/guided-learning")
     ext = [e for e in ext if not any(t in e for t in tol)]
     if ext:
         pb.append("ressources externes : %s" % ext[:3])

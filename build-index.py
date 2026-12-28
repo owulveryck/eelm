@@ -6,6 +6,7 @@
 import os, re, html, glob
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE = "https://owulveryck.github.io/eelm/"
 LEVELS = {"S6FR": ("S6 — section française", "Sixième année, programme en français")}
 SUBJECTS = {"physique": "Physique", "maths": "Mathématiques", "chimie": "Chimie",
             "biologie": "Biologie", "histoire": "Histoire", "geographie": "Géographie"}
@@ -112,6 +113,9 @@ for c in chapters:
     if c["md"]:
         files.append('<li><a href="%s">%s</a> <span class="meta">— la source Markdown (LaTeX pour les formules)</span></li>'
                      % (c["md"], c["md"]))
+    if os.path.exists(os.path.join(c["dir"], "ia", "index.html")):
+        files.append('<li><a href="ia/index.html">ia/</a> <span class="meta">— la version texte, page par page, '
+                     'à donner à un assistant IA</span></li>')
     files.append('<li><a href="figures.html">figures.html</a> <span class="meta">— les %d figures, dont %d animées</span></li>'
                  % (len(figs), len(anim)))
     body = ("<h2>%s</h2><p class=\"lead\">%s</p>"
@@ -136,6 +140,22 @@ for c in chapters:
              fil([("Accueil", "../../../"), (LEVELS[c["level"]][0], "../../"),
                   (SUBJECTS.get(c["subject"], c["subject"]), "../"), (c["titre"], "./"), ("Figures", None)]),
              body, c["titre"]))
+
+# ---------------- llms.txt : le plan du site pour les assistants IA (llmstxt.org)
+L = ["# EELM — ressources de révision", "",
+     "> Cours de lycée en français (École européenne), avec exercices et corrigés. Formules en LaTeX.", "",
+     "Les pages cours-*.html sont très lourdes (dessins et formules rendues) : lire plutôt la version",
+     "texte ci-dessous. À l'ancre #x d'une page de cours correspond le fichier ia/x.html du même dossier.", ""]
+for c in chapters:
+    u = "%s%s/%s/%s/" % (SITE, c["level"], c["subject"], c["chap"])
+    L += ["## %s (%s, %s)" % (c["titre"], SUBJECTS.get(c["subject"], c["subject"]), LEVELS[c["level"]][0]), ""]
+    for f in ([("ia/index.html", "Version texte", "sommaire, une petite page par notion, exercice ou corrigé")]
+              + ([(c["md"], "Chapitre complet", "tout le cours en un seul fichier Markdown")] if c["md"] else [])
+              + [(c["cours"], "Page illustrée", "pour un lecteur humain")]):
+        if os.path.exists(os.path.join(c["dir"], f[0])):
+            L.append("- [%s](%s%s): %s" % (f[1], u, f[0], f[2]))
+    L.append("")
+open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(L))
 
 print("index régénérés : %d chapitre(s)" % len(chapters))
 for c in chapters:
