@@ -161,8 +161,10 @@ Règles de rédaction :
   Sur un énoncé, la consigne demande des indices, pas la solution. S'y ajoutent les données JSON-LD
   (`LearningResource`) et `llms.txt` à la racine, écrit par `build-index.py`.
 - **Bouton Gemini** : `gemini.google.com/guided-learning?query=…` n'est **pas documenté par Google**
-  et n'a pas été essayé ici. Le bouton copie donc toujours la page entière dans le presse-papiers :
-  si Gemini s'ouvre vide, il suffit de coller.
+  et n'a pas été essayé ici. Avec une simple adresse du cours dans la question, l'utilisateur a vu
+  le bon mode s'ouvrir, mais sans le cours (cause non établie) : on y met donc le texte entier de la page (refus du serveur entre 16 000 et 20 000
+  caractères encodés ; au-delà de 15 000, pas de `query`). Le texte est aussi copié, et la marche à
+  suivre (coller si la zone est vide) s'affiche **avant** d'ouvrir Gemini.
 
 ## 6. Les figures SVG
 

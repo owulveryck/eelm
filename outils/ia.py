@@ -9,8 +9,8 @@ l'on donne ce lien n'en lit qu'un morceau, et pas forcément le bon. On publie d
                    figures remplacées par leur description ; c'est le lien à donner à une IA
   ia/index.html    la liste de ces pages, avec l'ancre correspondante
 
-et on fournit aux boutons « pour une IA » la consigne prête à coller de chaque page, ainsi que la
-question courte passée dans l'adresse de Gemini. Les données JSON-LD (schema.org) décrivent le tout.
+et on fournit aux boutons « pour une IA » la consigne prête à coller de chaque page, que le bouton
+Gemini passe aussi, texte du cours compris, dans l'adresse. Les données JSON-LD (schema.org) décrivent le tout.
 """
 import glob, html, json, os, re, subprocess
 
@@ -116,7 +116,7 @@ blockquote{margin:16px 0;padding:4px 16px;border-left:4px solid #ee7d23;backgrou
 """
 
 def publie(root, cours, chapitre, matiere, pages):
-    """écrit ia/*.html et renvoie le JSON {page: [consigne à coller, question courte]} des boutons.
+    """écrit ia/*.html et renvoie le JSON {page: consigne à coller} des boutons.
     pages : liste de dict(id, group, title, kind, md, lie=[(libellé, id)])"""
     dossier = os.path.join(root, "ia")
     os.makedirs(dossier, exist_ok=True)
@@ -139,12 +139,8 @@ def publie(root, cours, chapitre, matiere, pages):
             eleve=html.escape(ELEVE), contexte=html.escape(CONTEXTE[p["kind"]]), corps=co.strip()))
         verif = "".join("\n(%s du cours, pour vérifier ta réponse sans me la dévoiler : %s)"
                         % (lab, adresse(root, "ia/%s.html" % i)) for lab, i in p["lie"] if p["kind"] == "exo")
-        court = ("Je suis %s, en %s. Voici le lien d'une page de mon cours, « %s » (chapitre « %s ») : %s\n%s"
-                 % (ELEVE, matiere, p["title"], chapitre, url, DEMANDE[p["kind"]]))
-        complet = ("Je suis %s, en %s. Voici une page de mon cours, chapitre « %s ».\n\n%s%s\n\n"
-                              "Adresse de la page : %s\n\n--- début de la page ---\n\n%s\n\n--- fin de la page ---\n\n"
-                              "Ma question : " % (ELEVE, matiere, chapitre, DEMANDE[p["kind"]], verif, url, md))
-        consignes[p["id"]] = [complet, court]
+        consignes[p["id"]] = ("Je suis %s, en %s. Voici une page de mon cours, chapitre « %s ».\n\n%s%s\n\n"
+                              "Adresse de la page : %s\n\n--- début de la page ---\n\n%s\n\n--- fin de la page ---" % (ELEVE, matiere, chapitre, DEMANDE[p["kind"]], verif, url, md))
         liste.append((p["group"], p["title"], p["id"]))
     for f in glob.glob(os.path.join(dossier, "*.html")):    # pages d'une génération précédente
         if os.path.basename(f) not in garder:

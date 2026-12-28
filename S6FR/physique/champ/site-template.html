@@ -130,7 +130,9 @@ tbody tr:nth-child(even){background:#fcfaf6}
 #ia button,#ia a{display:inline-block;font:600 14px/1.4 var(--sans);background:#fff;color:var(--blue);
     border:2px solid var(--blue);border-radius:999px;padding:8px 16px;margin:0 8px 6px 0;cursor:pointer;
     text-decoration:none}
-#ia a,#ia button:hover{background:var(--blue);color:#fff}
+#ia a,#ia .fort,#ia button:hover{background:var(--blue);color:#fff}
+#etapes{margin:8px 0 12px;padding:10px 16px 6px;background:#fff;border-radius:8px}
+#etapes ol{margin:0 0 10px}
 #side .texte{display:block;margin:0 16px 4px;font-family:var(--sans);font-size:12px;color:var(--mut)}
 /* responsive */
 @media (max-width:900px){
@@ -171,9 +173,18 @@ tbody tr:nth-child(even){background:#fcfaf6}
       <!--PANES-->
       <div id="ia">
         <p><strong>Pas clair ?</strong> Demande à une IA de t'expliquer cette page.</p>
-        <a id="gemini" href="https://gemini.google.com/guided-learning" target="_blank" rel="noopener">Explique-moi avec Gemini</a>
+        <button id="gemini" class="fort">Explique-moi avec Gemini</button>
         <button id="ialien">Copier le lien pour une IA</button>
         <button id="iapage">Copier la page pour une IA</button>
+        <div id="etapes" hidden>
+          <ol>
+            <li id="copiee">La page du cours est copiée.</li>
+            <li>Ouvre Gemini. Si le cours n'est pas déjà dans la zone de texte, <strong>colle-le</strong>
+                (appui long puis « Coller », ou Ctrl+V).</li>
+            <li>Ajoute ta question si tu en as une, puis envoie.</li>
+          </ol>
+          <a id="ouvrir" href="https://gemini.google.com/guided-learning" target="_blank" rel="noopener">Ouvrir Gemini →</a>
+        </div>
         <p id="iamsg" role="status">Avec une autre IA : colle le lien, ou la page entière si elle n'ouvre pas les liens.
         Une IA peut se tromper : en cas de désaccord, vérifie avec le corrigé ou ton professeur.</p>
       </div>
@@ -205,6 +216,7 @@ tbody tr:nth-child(even){background:#fcfaf6}
     var i = ids.indexOf(id);
     if(i < 0){ i = 0; id = ids[0]; }
     cur = i;
+    document.getElementById('etapes').hidden = true;      // les étapes valent pour la page quittée
     panes.forEach(function(p, k){ p.classList.toggle('active', k === i); });
     links.forEach(function(a){ a.classList.toggle('on', a.dataset.id === id); });
     var on = links.filter(function(a){return a.dataset.id === id;})[0];
@@ -250,14 +262,18 @@ tbody tr:nth-child(even){background:#fcfaf6}
     copie('<!--IA-->' + ids[cur] + '.html', 'Lien copié ! Colle-le dans ton IA, puis écris ta question.');
   };
   document.getElementById('iapage').onclick = function(){
-    copie(consignes[ids[cur]][0], 'Page copiée ! Colle-la dans ton IA, puis écris ta question à la fin.');
+    copie(consignes[ids[cur]], 'Page copiée ! Colle-la dans ton IA et ajoute ta question si tu en as une.');
   };
-  // Gemini : question dans l'adresse (non documenté par Google) et page entière dans le presse-papiers
+  // Gemini : la page entière va dans l'adresse (non documenté par Google ; refus constaté entre 16 000 et
+  // 20 000 caractères) et dans le presse-papiers. La marche à suivre s'affiche avant de quitter la page.
+  var etapes = document.getElementById('etapes'), copiee = document.getElementById('copiee');
   document.getElementById('gemini').onclick = function(){
-    var c = consignes[ids[cur]];
-    this.href = 'https://gemini.google.com/guided-learning?query=' + encodeURIComponent(c[1]);
-    dire(copieDirecte(c[0]) ? 'Gemini s\'ouvre. Si la question n\'y est pas déjà écrite, colle : toute la page est copiée.'
-                            : 'Gemini s\'ouvre. Si la question n\'y est pas déjà écrite, reviens copier la page.');
+    var texte = consignes[ids[cur]], q = encodeURIComponent(texte);
+    copiee.textContent = copieDirecte(texte) ? 'La page du cours est copiée.'
+      : 'La copie automatique est bloquée : touche d\'abord « Copier la page pour une IA ».';
+    document.getElementById('ouvrir').href = 'https://gemini.google.com/guided-learning'
+      + (q.length <= 15000 ? '?query=' + q : '');
+    etapes.hidden = false;
   };
   document.getElementById('burger').onclick = function(){ side.classList.toggle('open'); };
   document.getElementById('filtre').oninput = function(){
